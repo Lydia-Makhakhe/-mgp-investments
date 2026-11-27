@@ -1,53 +1,99 @@
 
 /* =========================================
    MGP INVESTMENTS
-   Global Design System
+   GLOBAL DESIGN SYSTEM
+   Architecture in Perspective
+========================================= */
+
+/* TYPOGRAPHY */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+/* =========================================
+   DESIGN TOKENS
 ========================================= */
 
 :root {
   /* Brand colours */
-  --color-gold: #B98224;
-  --color-espresso: #34210A;
-  --color-ivory: #F3E9DC;
 
-  /* Supporting colours */
+  --color-espresso: #34210A;
+  --color-gold: #B98224;
+  --color-ivory: #F3E9DC;
   --color-charcoal: #25211D;
   --color-stone: #E8E1D8;
   --color-white: #FFFFFF;
 
+  /* Supporting colours */
+
+  --color-muted: #81776C;
+  --color-border: rgba(52, 33, 10, 0.13);
+  --color-surface: #F8F4EE;
+  --color-surface-dark: #49351F;
+
   /* Typography */
-  --font-primary: "Inter", Arial, sans-serif;
+
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Instrument Serif', Georgia, serif;
+
+  /* Compatibility aliases for existing components */
+
+  --color-background: var(--color-ivory);
+  --color-text: var(--color-charcoal);
+  --color-heading: var(--color-charcoal);
+  --color-muted-text: var(--color-muted);
+  --color-primary: var(--color-espresso);
+  --color-accent: var(--color-gold);
+
+  --border-color: var(--color-border);
+  --shadow-soft: 0 12px 35px rgba(52, 33, 10, 0.08);
+
+  --container-width: 1440px;
 
   /* Layout */
-  --container-width: 1200px;
-  --section-spacing: 100px;
 
-  /* Borders and shadows */
-  --border-color: #E8E1D8;
-  --shadow-soft: 0 8px 30px rgba(52, 33, 10, 0.08);
+  --sidebar-expanded: 260px;
+  --sidebar-collapsed: 76px;
+
+  /* Motion */
+
+  --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Reset */
+/* =========================================
+   RESET
+========================================= */
+
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 30px;
 }
-
 
 body {
-  font-family: var(--font-primary);
-  background-color: var(--color-white);
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--color-ivory);
   color: var(--color-charcoal);
-  font-size: 16px;
-  line-height: 1.7;
+
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
 
 button,
 input,
@@ -60,28 +106,33 @@ button {
   cursor: pointer;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
 img {
   display: block;
   max-width: 100%;
 }
 
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
 ul,
 ol {
-  list-style: none;
+  padding: 0;
 }
 
 ::selection {
-  background-color: var(--color-gold);
-  color: var(--color-white);
+  color: var(--color-ivory);
+  background: var(--color-espresso);
 }
 
-
-/* Accessible typography defaults */
+/* =========================================
+   TYPOGRAPHY
+========================================= */
 
 h1,
 h2,
@@ -89,34 +140,133 @@ h3,
 h4,
 h5,
 h6 {
-  line-height: 1.2;
-  color: var(--color-espresso);
+  margin-top: 0;
+
+  color: var(--color-charcoal);
+
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+h1 {
+  font-size: clamp(52px, 6.5vw, 100px);
+  letter-spacing: -1.8px;
+}
+
+h2 {
+  font-size: clamp(38px, 4.5vw, 66px);
+  letter-spacing: -0.8px;
+}
+
+h3 {
+  font-size: clamp(25px, 2.5vw, 34px);
 }
 
 p {
-  max-width: 70ch;
-  margin-bottom: 1rem;
+  margin-top: 0;
 }
 
-button,
-input,
-textarea,
-select {
-  font-size: 16px;
+/* =========================================
+   APPLICATION LAYOUT
+========================================= */
+
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
 }
 
-/* Clear keyboard focus indicator */
-:focus-visible {
-  outline: 3px solid var(--color-gold);
-  outline-offset: 3px;
+.app-main {
+  min-height: 100vh;
+  margin-left: var(--sidebar-expanded);
+
+  transition:
+    margin-left var(--transition-smooth);
 }
 
-/* Avoid unnecessary animation for motion-sensitive users */
+.app-main.is-collapsed {
+  margin-left: var(--sidebar-collapsed);
+}
+
+/* Prevent horizontal overflow from animated sections */
+
+.app-main > * {
+  min-width: 0;
+}
+
+/* =========================================
+   SHARED EDITORIAL ELEMENTS
+========================================= */
+
+.eyebrow,
+.section-label {
+  color: var(--color-gold);
+
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 900px) {
+  html {
+    scroll-padding-top: 90px;
+  }
+
+  .app-main,
+  .app-main.is-collapsed {
+    margin-left: 0;
+    padding-top: 70px;
+  }
+
+  h1 {
+    font-size: clamp(43px, 9vw, 72px);
+  }
+
+  h2 {
+    font-size: clamp(34px, 7vw, 52px);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: clamp(40px, 11vw, 58px);
+    letter-spacing: -1px;
+  }
+
+  h2 {
+    font-size: clamp(32px, 8vw, 44px);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
