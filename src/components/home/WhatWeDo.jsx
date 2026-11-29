@@ -94,6 +94,27 @@ const companyHighlights = [
   },
 ];
 
+const companyPrinciples = [
+  {
+    number: '01',
+    title: 'Considered Planning',
+    description:
+      'Every development begins with careful consideration of the site, project requirements and the needs of its intended occupants.',
+  },
+  {
+    number: '02',
+    title: 'Collaborative Delivery',
+    description:
+      'We bring together relevant professionals, technical expertise and industry partners to coordinate each stage of a project.',
+  },
+  {
+    number: '03',
+    title: 'Long-Term Value',
+    description:
+      'We look beyond the immediate build, considering practicality, durability and the lasting value a development can bring.',
+  },
+];
+
 function ServiceCard({ service }) {
   const [isFlipped, setIsFlipped] = useState(false);
   const Icon = service.icon;
@@ -113,8 +134,8 @@ function ServiceCard({ service }) {
         aria-pressed={isFlipped}
         aria-label={`${service.title}. ${
           isFlipped
-            ? 'Tap to return to overview'
-            : 'Tap to explore service details'
+            ? 'Return to service overview'
+            : 'Explore service details'
         }`}
       >
         {/* FRONT OF CARD */}
@@ -156,11 +177,11 @@ function ServiceCard({ service }) {
           <div className="service-card-bottom">
             <span className="service-accent"></span>
 
-            <span className="service-click-cue">
-              <span>TAP TO EXPLORE</span>
+            <span className="service-interaction-cue">
+              <span>EXPLORE</span>
 
-              <span className="flip-hint-icon">
-                <RotateCw size={15} />
+              <span className="interaction-arrow">
+                <ArrowUpRight size={17} />
               </span>
             </span>
           </div>
@@ -195,12 +216,11 @@ function ServiceCard({ service }) {
           <div className="service-card-bottom service-card-back-bottom">
             <span className="service-accent"></span>
 
-            <span className="service-click-cue">
-              <span>TAP TO TURN BACK</span>
-
-              <span className="flip-hint-icon">
-                <RotateCw size={15} />
-              </span>
+            <span
+              className="service-return-cue"
+              aria-hidden="true"
+            >
+              <RotateCw size={17} />
             </span>
           </div>
         </div>
@@ -209,10 +229,62 @@ function ServiceCard({ service }) {
   );
 }
 
+function CompanyHighlights() {
+  return (
+    <div className="company-highlights">
+      <div className="highlights-track">
+
+        {/* FIRST SET OF FIGURES */}
+
+        <div className="highlights-group">
+          {companyHighlights.map((highlight) => (
+            <div
+              className="highlight-item"
+              key={highlight.description}
+            >
+              <span className="highlight-number">
+                {highlight.figure}
+              </span>
+
+              <span className="highlight-description">
+                {highlight.description}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* DUPLICATE SET FOR SEAMLESS ANIMATION */}
+
+        <div
+          className="highlights-group"
+          aria-hidden="true"
+        >
+          {companyHighlights.map((highlight) => (
+            <div
+              className="highlight-item"
+              key={highlight.description}
+            >
+              <span className="highlight-number">
+                {highlight.figure}
+              </span>
+
+              <span className="highlight-description">
+                {highlight.description}
+              </span>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
 function WhatWeDo() {
   return (
     <section id="what-we-do" className="what-we-do">
       <div className="what-we-do-container">
+
         {/* SECTION INTRODUCTION */}
 
         <div className="services-heading">
@@ -248,9 +320,12 @@ function WhatWeDo() {
           ))}
         </div>
 
-        {/* COMPANY PROFILE AND PARTNERSHIP INVITATION */}
+        {/* COMPANY APPROACH AND PARTNERSHIP INVITATION */}
 
         <div className="company-overview">
+
+          {/* COMPANY FIGURES */}
+
           <div className="company-overview-heading">
             <span className="overview-eyebrow">
               MGP AT A GLANCE
@@ -259,27 +334,59 @@ function WhatWeDo() {
             <span className="overview-heading-line"></span>
           </div>
 
-          <div className="company-highlights">
-            {companyHighlights.map((highlight) => (
-              <div
-                className="highlight-item"
-                key={highlight.description}
-              >
-                <span className="highlight-number">
-                  {highlight.figure}
+          <CompanyHighlights />
+
+          {/* COMPANY PRINCIPLES */}
+
+          <div className="company-approach">
+
+            <div className="approach-heading">
+              <div className="overview-heading-content">
+                <span className="overview-eyebrow">
+                  THE MGP APPROACH
                 </span>
 
-                <span className="highlight-description">
-                  {highlight.description}
-                </span>
+                <h3 className="overview-title">
+                  Good development starts with
+                  <br />
+                  <span>considered decisions.</span>
+                </h3>
               </div>
-            ))}
+
+              <p className="overview-intro">
+                We believe successful property development takes more
+                than building structures. It requires thoughtful
+                planning, the right people and a clear understanding
+                of the value a project should create.
+              </p>
+            </div>
+
+            <div className="company-principles">
+              {companyPrinciples.map((principle) => (
+                <article
+                  className="principle-item"
+                  key={principle.number}
+                >
+                  <span className="principle-number">
+                    {principle.number}
+                  </span>
+
+                  <h4>{principle.title}</h4>
+
+                  <p>{principle.description}</p>
+                </article>
+              ))}
+            </div>
+
           </div>
 
+          {/* PARTNERSHIP INVITATION */}
+
           <div className="overview-invitation">
+
             <div className="invitation-content">
               <span className="invitation-label">
-                YOUR NEXT STEP
+                LET'S BUILD SOMETHING MEANINGFUL
               </span>
 
               <h3>Have a property vision in mind?</h3>
@@ -297,7 +404,9 @@ function WhatWeDo() {
               Partner with Us
               <ArrowUpRight size={18} />
             </a>
+
           </div>
+
         </div>
       </div>
     </section>

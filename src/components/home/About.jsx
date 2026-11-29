@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import {
   ArrowUpRight,
@@ -91,7 +92,9 @@ function TeamCard({ member }) {
   };
 
   return (
-    <article className={`about-team-card ${isFlipped ? 'is-flipped' : ''}`}>
+    <article
+      className={`about-team-card ${isFlipped ? 'is-flipped' : ''}`}
+    >
       <button
         type="button"
         className="about-team-card-button"
@@ -104,7 +107,6 @@ function TeamCard({ member }) {
         aria-pressed={isFlipped}
       >
         <span className="about-team-card-inner">
-          {/* FRONT: TEAM MEMBER PHOTOGRAPH */}
           <span
             className="about-team-card-front"
             aria-hidden={isFlipped}
@@ -135,7 +137,6 @@ function TeamCard({ member }) {
             </span>
           </span>
 
-          {/* BACK: PROFESSIONAL PROFILE */}
           <span
             className="about-team-card-back"
             aria-hidden={!isFlipped}
@@ -162,13 +163,19 @@ function TeamCard({ member }) {
 
             <span className="about-team-experience">
               <span className="about-team-experience-heading">
-                <BriefcaseBusiness size={16} strokeWidth={1.8} />
+                <BriefcaseBusiness
+                  size={16}
+                  strokeWidth={1.8}
+                />
                 <span>Areas of Experience</span>
               </span>
 
               <span className="about-team-highlights">
                 {member.experience.map((item) => (
-                  <span className="about-team-highlight" key={item}>
+                  <span
+                    className="about-team-highlight"
+                    key={item}
+                  >
                     {item}
                   </span>
                 ))}
@@ -188,7 +195,11 @@ function TeamCard({ member }) {
 function About() {
   return (
     <main className="about-page" id="about-top">
-      {/* HERO */}
+
+      {/* =========================================
+          01. ABOUT MGP INVESTMENTS
+      ========================================= */}
+
       <section className="about-hero">
         <div className="about-hero-container">
           <div className="about-hero-content">
@@ -203,9 +214,9 @@ function About() {
             </h1>
 
             <p>
-              We are a forward-thinking real estate development company
-              dedicated to creating innovative, sustainable and
-              high-quality housing solutions in Lesotho.
+              We are a forward-thinking real estate development
+              company dedicated to creating innovative, sustainable
+              and high-quality housing solutions in Lesotho.
             </p>
 
             <a href="#our-story" className="about-hero-link">
@@ -229,7 +240,10 @@ function About() {
         </div>
       </section>
 
-      {/* COMPANY OVERVIEW */}
+      {/* =========================================
+          02. WHO WE ARE
+      ========================================= */}
+
       <section className="about-overview" id="our-story">
         <div className="about-section-container">
           <div className="about-overview-grid">
@@ -277,8 +291,46 @@ function About() {
         </div>
       </section>
 
-      {/* VALUES */}
-      <section className="about-values">
+      {/* =========================================
+          03. THE PEOPLE BEHIND MGP
+      ========================================= */}
+
+      <section className="about-team" id="our-team">
+        <div className="about-section-container">
+          <div className="about-team-heading">
+            <div>
+              <span className="about-eyebrow">
+                <span className="about-eyebrow-line" />
+                THE PEOPLE BEHIND MGP
+              </span>
+
+              <h2>
+                Meet our <span>team.</span>
+              </h2>
+            </div>
+
+            <p>
+              Meet the people bringing experience, direction and
+              dedication to MGP Investments.
+            </p>
+          </div>
+
+          <div className="about-team-grid">
+            {teamMembers.map((member) => (
+              <TeamCard
+                key={member.name}
+                member={member}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================
+          04. WHAT GUIDES US
+      ========================================= */}
+
+      <section className="about-values" id="our-values">
         <div className="about-section-container">
           <div className="about-values-heading">
             <div>
@@ -304,7 +356,10 @@ function About() {
               const Icon = value.icon;
 
               return (
-                <article className="about-value-card" key={value.title}>
+                <article
+                  className="about-value-card"
+                  key={value.title}
+                >
                   <div className="about-value-card-top">
                     <span className="about-value-icon">
                       <Icon size={22} strokeWidth={1.7} />
@@ -324,36 +379,10 @@ function About() {
         </div>
       </section>
 
-      {/* TEAM */}
-      <section className="about-team">
-        <div className="about-section-container">
-          <div className="about-team-heading">
-            <div>
-              <span className="about-eyebrow">
-                <span className="about-eyebrow-line" />
-                THE PEOPLE BEHIND MGP
-              </span>
+      {/* =========================================
+          CONTACT INVITATION
+      ========================================= */}
 
-              <h2>
-                Meet our <span>team.</span>
-              </h2>
-            </div>
-
-            <p>
-              Meet the people bringing experience, direction and
-              dedication to MGP Investments.
-            </p>
-          </div>
-
-          <div className="about-team-grid">
-            {teamMembers.map((member) => (
-              <TeamCard key={member.name} member={member} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT INVITATION */}
       <section className="about-contact">
         <div className="about-contact-container">
           <div>
@@ -381,6 +410,7 @@ function About() {
           </a>
         </div>
       </section>
+
     </main>
   );
 }
