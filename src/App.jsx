@@ -9,6 +9,7 @@ import {
 } from 'react-router-dom';
 
 import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
 
 import Hero from './components/home/Hero';
 import WhatWeDo from './components/home/WhatWeDo';
@@ -25,12 +26,12 @@ import Projects from './components/home/Projects';
 
 function HomePage() {
   return (
-    <main>
+    <>
       <Hero />
       <WhatWeDo />
       <OurJourney />
       <WhyChooseMGP />
-    </main>
+    </>
   );
 }
 
@@ -58,7 +59,7 @@ function ScrollManager() {
       }
     }
 
-    // Otherwise, start at the very top of the page.
+    // Otherwise, start at the top of the page.
     window.scrollTo({
       top: 0,
       left: 0,
@@ -85,27 +86,64 @@ function AppLayout() {
   return (
     <div className="app-shell">
 
+      {/* SCROLL MANAGEMENT */}
+
       <ScrollManager />
+
+
+      {/* =====================================
+          SIDEBAR NAVIGATION
+      ===================================== */}
 
       <Navbar
         collapsed={sidebarCollapsed}
         onToggle={toggleSidebar}
       />
 
+
+      {/* =====================================
+          MAIN WEBSITE CONTENT
+      ===================================== */}
+
       <div
         className={`app-main ${
           sidebarCollapsed ? 'is-collapsed' : ''
         }`}
       >
+
+        {/* PAGE ROUTES */}
+
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route
+            path="/"
+            element={<HomePage />}
+          />
 
-          <Route path="/about" element={<About />} />
+          <Route
+            path="/about"
+            element={<About />}
+          />
 
-          <Route path="/projects" element={<Projects />} />
+          <Route
+            path="/projects"
+            element={<Projects />}
+          />
 
-          <Route path="*" element={<HomePage />} />
+          {/* FALLBACK ROUTE */}
+
+          <Route
+            path="*"
+            element={<HomePage />}
+          />
         </Routes>
+
+
+        {/* =====================================
+            GLOBAL FOOTER
+        ===================================== */}
+
+        <Footer />
+
       </div>
 
     </div>

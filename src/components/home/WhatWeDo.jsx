@@ -10,7 +10,15 @@ import {
   RotateCw,
 } from 'lucide-react';
 
+import { Link } from 'react-router-dom';
+
 import './WhatWeDo.css';
+
+/* =========================================
+   MGP INVESTMENTS
+   SERVICES AND COMPANY OVERVIEW
+   ARCHITECTURAL EDITORIAL DIRECTION
+========================================= */
 
 const services = [
   {
@@ -115,8 +123,14 @@ const companyPrinciples = [
   },
 ];
 
+
+/* =========================================
+   SERVICE CARD
+========================================= */
+
 function ServiceCard({ service }) {
   const [isFlipped, setIsFlipped] = useState(false);
+
   const Icon = service.icon;
 
   const toggleCard = () => {
@@ -124,7 +138,11 @@ function ServiceCard({ service }) {
   };
 
   return (
-    <article className={`service-card ${isFlipped ? 'is-flipped' : ''}`}>
+    <article
+      className={`service-card ${
+        isFlipped ? 'is-flipped' : ''
+      }`}
+    >
       <button
         type="button"
         className={`service-card-inner ${
@@ -141,9 +159,7 @@ function ServiceCard({ service }) {
         {/* FRONT OF CARD */}
 
         <div
-          className={`service-card-face service-card-front ${
-            service.image ? 'service-card-front-image' : ''
-          }`}
+          className="service-card-face service-card-front"
           aria-hidden={isFlipped}
         >
           {service.image && (
@@ -155,7 +171,12 @@ function ServiceCard({ service }) {
                 aria-hidden="true"
               />
 
-              <div className="service-front-overlay"></div>
+              <div className="service-front-overlay" />
+
+              <div
+                className="service-front-highlight"
+                aria-hidden="true"
+              />
             </>
           )}
 
@@ -170,12 +191,17 @@ function ServiceCard({ service }) {
           </div>
 
           <div className="service-card-content">
+            <span className="service-card-category">
+              MGP / SERVICES
+            </span>
+
             <h3>{service.title}</h3>
+
             <p>{service.description}</p>
           </div>
 
           <div className="service-card-bottom">
-            <span className="service-accent"></span>
+            <span className="service-accent" />
 
             <span className="service-interaction-cue">
               <span>EXPLORE</span>
@@ -187,6 +213,7 @@ function ServiceCard({ service }) {
           </div>
         </div>
 
+
         {/* BACK OF CARD */}
 
         <div
@@ -197,12 +224,22 @@ function ServiceCard({ service }) {
             <span className="service-number">
               {service.number}
             </span>
+
+            <span className="service-back-label">
+              SERVICE OVERVIEW
+            </span>
           </div>
 
           <div className="service-card-back-content">
             <h3>{service.title}</h3>
 
             <p>{service.details}</p>
+
+            <span className="service-back-divider" />
+
+            <span className="service-back-list-label">
+              WHAT WE OFFER
+            </span>
 
             <ul>
               {service.points.map((point) => (
@@ -214,7 +251,7 @@ function ServiceCard({ service }) {
           </div>
 
           <div className="service-card-bottom service-card-back-bottom">
-            <span className="service-accent"></span>
+            <span className="service-accent" />
 
             <span
               className="service-return-cue"
@@ -229,12 +266,19 @@ function ServiceCard({ service }) {
   );
 }
 
+
+/* =========================================
+   COMPANY HIGHLIGHTS
+========================================= */
+
 function CompanyHighlights() {
   return (
-    <div className="company-highlights">
+    <div
+      className="company-highlights"
+      aria-label="MGP company highlights"
+    >
       <div className="highlights-track">
-
-        {/* FIRST SET OF FIGURES */}
+        {/* ORIGINAL SET */}
 
         <div className="highlights-group">
           {companyHighlights.map((highlight) => (
@@ -253,7 +297,7 @@ function CompanyHighlights() {
           ))}
         </div>
 
-        {/* DUPLICATE SET FOR SEAMLESS ANIMATION */}
+        {/* IDENTICAL DUPLICATE FOR SEAMLESS LOOP */}
 
         <div
           className="highlights-group"
@@ -274,22 +318,40 @@ function CompanyHighlights() {
             </div>
           ))}
         </div>
-
       </div>
     </div>
   );
 }
 
+
+/* =========================================
+   WHAT WE DO
+========================================= */
+
 function WhatWeDo() {
   return (
-    <section id="what-we-do" className="what-we-do">
-      <div className="what-we-do-container">
+    <section
+      id="what-we-do"
+      className="what-we-do"
+    >
+      {/* AMBIENT BACKGROUND DETAILS */}
 
+      <div
+        className="what-we-do-background"
+        aria-hidden="true"
+      />
+
+      <div
+        className="what-we-do-orb"
+        aria-hidden="true"
+      />
+
+      <div className="what-we-do-container">
         {/* SECTION INTRODUCTION */}
 
         <div className="services-heading">
           <div className="section-eyebrow">
-            <span className="section-eyebrow-line"></span>
+            <span className="section-eyebrow-line" />
             WHAT WE DO
           </div>
 
@@ -309,6 +371,7 @@ function WhatWeDo() {
           </div>
         </div>
 
+
         {/* OUR SERVICES */}
 
         <div className="services-grid">
@@ -320,10 +383,10 @@ function WhatWeDo() {
           ))}
         </div>
 
-        {/* COMPANY APPROACH AND PARTNERSHIP INVITATION */}
+
+        {/* COMPANY OVERVIEW */}
 
         <div className="company-overview">
-
           {/* COMPANY FIGURES */}
 
           <div className="company-overview-heading">
@@ -331,15 +394,17 @@ function WhatWeDo() {
               MGP AT A GLANCE
             </span>
 
-            <span className="overview-heading-line"></span>
+            <span className="overview-heading-line" />
+
+            <span className="overview-heading-index" />
           </div>
 
           <CompanyHighlights />
 
+
           {/* COMPANY PRINCIPLES */}
 
           <div className="company-approach">
-
             <div className="approach-heading">
               <div className="overview-heading-content">
                 <span className="overview-eyebrow">
@@ -377,19 +442,25 @@ function WhatWeDo() {
                 </article>
               ))}
             </div>
-
           </div>
+
 
           {/* PARTNERSHIP INVITATION */}
 
           <div className="overview-invitation">
+            <div
+              className="invitation-decoration"
+              aria-hidden="true"
+            />
 
             <div className="invitation-content">
               <span className="invitation-label">
                 LET'S BUILD SOMETHING MEANINGFUL
               </span>
 
-              <h3>Have a property vision in mind?</h3>
+              <h3>
+                Have a property vision in mind?
+              </h3>
 
               <p>
                 Let's start a conversation about your home,
@@ -397,16 +468,14 @@ function WhatWeDo() {
               </p>
             </div>
 
-            <a
-              href="/contact"
+            <Link
+              to="/contact"
               className="services-cta-button"
             >
               Partner with Us
               <ArrowUpRight size={18} />
-            </a>
-
+            </Link>
           </div>
-
         </div>
       </div>
     </section>

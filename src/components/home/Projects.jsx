@@ -1,4 +1,5 @@
-import { useState } from 'react';
+
+import { useEffect, useState } from 'react';
 import {
   ArrowDown,
   ArrowLeft,
@@ -32,7 +33,8 @@ function Projects() {
     setSelectedProject((current) => {
       if (!current) return null;
 
-      const previousId = current.id === 1 ? projects.length : current.id - 1;
+      const previousId =
+        current.id === 1 ? projects.length : current.id - 1;
 
       return projects.find((project) => project.id === previousId);
     });
@@ -42,21 +44,56 @@ function Projects() {
     setSelectedProject((current) => {
       if (!current) return null;
 
-      const nextId = current.id === projects.length ? 1 : current.id + 1;
+      const nextId =
+        current.id === projects.length ? 1 : current.id + 1;
 
       return projects.find((project) => project.id === nextId);
     });
   };
 
+  // Keyboard navigation and page scroll management
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        closeProject();
+      }
+
+      if (event.key === 'ArrowLeft') {
+        showPrevious();
+      }
+
+      if (event.key === 'ArrowRight') {
+        showNext();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedProject]);
+
   return (
     <main className="projects-page">
-      {/* HERO */}
+
+      {/* =====================================
+          HERO
+      ====================================== */}
+
       <section className="projects-hero">
         <div className="projects-hero-overlay" />
 
         <div className="projects-hero-content">
           <span className="projects-eyebrow">
-            MGP INVESTMENTS <span />
+            MGP INVESTMENTS
+            <span />
             OUR PORTFOLIO
           </span>
 
@@ -83,92 +120,131 @@ function Projects() {
         </div>
       </section>
 
-      {/* INTRODUCTION */}
+
+      {/* =====================================
+          INTRODUCTION
+      ====================================== */}
+
       <section className="projects-introduction">
-        <div className="projects-intro-label">
-          <span className="projects-section-number">01</span>
-          <span>THE COLLECTION</span>
-        </div>
+        <div className="projects-section-container">
 
-        <div className="projects-intro-content">
-          <h2>
-            Building with
-            <br />
-            <span>purpose and perspective.</span>
-          </h2>
-
-          <div className="projects-intro-description">
-            <p>
-              Every project begins with a vision. Our portfolio reflects
-              the spaces and opportunities that inspire our approach to
-              property development and investment.
-            </p>
-
-            <p>
-              Explore the collection and discover the possibilities
-              behind each image.
-            </p>
+          <div className="projects-intro-label">
+            <span className="projects-section-number">01</span>
+            <span>THE COLLECTION</span>
           </div>
+
+          <div className="projects-intro-content">
+            <h2>
+              Building with
+              <br />
+              <span>purpose and perspective.</span>
+            </h2>
+
+            <div className="projects-intro-description">
+              <p>
+                Every project begins with a vision. Our portfolio reflects
+                the spaces and opportunities that inspire our approach to
+                property development and investment.
+              </p>
+
+              <p>
+                Explore the collection and discover the possibilities
+                behind each image.
+              </p>
+            </div>
+          </div>
+
         </div>
       </section>
 
-      {/* PROJECT GALLERY */}
-      <section className="projects-gallery-section" id="project-gallery">
-        <div className="projects-gallery-heading">
-          <div>
-            <span className="projects-eyebrow dark">
-              SELECTED PROJECTS
-            </span>
 
-            <h2>
-              A closer look
-              <span>.</span>
-            </h2>
+      {/* =====================================
+          PROJECT COLLECTION
+      ====================================== */}
+
+      <section
+        className="projects-gallery-section"
+        id="project-gallery"
+      >
+        <div className="projects-gallery-container">
+
+          <div className="projects-gallery-heading">
+            <div>
+              <span className="projects-eyebrow dark">
+                THE PORTFOLIO
+              </span>
+
+              <h2>
+                Our projects<span>.</span>
+              </h2>
+            </div>
+
+            <div className="projects-gallery-meta">
+              <p>
+                A closer look at the spaces, developments and opportunities
+                within the MGP collection.
+              </p>
+
+              <span className="projects-gallery-count">
+                21 PROJECTS
+              </span>
+            </div>
           </div>
 
-          <p>
-            An evolving collection of spaces and development opportunities.
-          </p>
-        </div>
 
-        <div className="projects-gallery">
-          {projects.map((project, index) => (
-            <button
-              type="button"
-              className={`project-gallery-item project-gallery-item-${index + 1}`}
-              key={project.id}
-              onClick={() => openProject(project)}
-              aria-label={`View project image ${project.number}`}
-            >
-              <div className="project-gallery-image-wrapper">
-                <img
-                  src={project.image}
-                  alt={`MGP Investments project ${project.number}`}
-                  loading={index < 3 ? 'eager' : 'lazy'}
-                />
+          {/* Consistent, editorial image grid */}
 
-                <div className="project-gallery-overlay">
-                  <span className="project-gallery-number">
-                    PROJECT {project.number}
-                  </span>
+          <div className="projects-gallery">
+            {projects.map((project, index) => (
+              <button
+                type="button"
+                className="project-gallery-item"
+                key={project.id}
+                onClick={() => openProject(project)}
+                aria-label={`Open project image ${project.number}`}
+              >
+                <div className="project-gallery-image-wrapper">
+                  <img
+                    src={project.image}
+                    alt={`MGP Investments project ${project.number}`}
+                    loading={index < 3 ? 'eager' : 'lazy'}
+                  />
 
                   <span className="project-gallery-open">
                     <ArrowUpRight size={20} />
                   </span>
                 </div>
-              </div>
 
-              <div className="project-gallery-caption">
-                <span>PROJECT {project.number}</span>
-                <span className="project-gallery-caption-line" />
-                <span>VIEW IMAGE</span>
-              </div>
-            </button>
-          ))}
+                <div className="project-gallery-caption">
+                  <span className="project-gallery-number">
+                    {project.number}
+                  </span>
+
+                  <span className="project-gallery-caption-title">
+                    Project {project.number}
+                  </span>
+
+                  <span className="project-gallery-caption-action">
+                    VIEW IMAGE
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div className="projects-gallery-footer">
+            <span>END OF COLLECTION</span>
+            <span>01 / 21 — 21 / 21</span>
+          </div>
+
         </div>
       </section>
 
-      {/* CLOSING SECTION */}
+
+      {/* =====================================
+          CLOSING INVITATION
+      ====================================== */}
+
       <section className="projects-closing">
         <div className="projects-closing-content">
           <span className="projects-eyebrow">
@@ -192,12 +268,16 @@ function Projects() {
           </a>
         </div>
 
-        <div className="projects-closing-decoration">
+        <div className="projects-closing-decoration" aria-hidden="true">
           MGP
         </div>
       </section>
 
-      {/* IMAGE LIGHTBOX */}
+
+      {/* =====================================
+          IMAGE LIGHTBOX
+      ====================================== */}
+
       {selectedProject && (
         <div
           className="projects-lightbox"
@@ -238,8 +318,9 @@ function Projects() {
 
             <div className="projects-lightbox-caption">
               <span>PROJECT {selectedProject.number}</span>
+
               <span>
-                {selectedProject.id} / {projects.length}
+                {selectedProject.number} / 21
               </span>
             </div>
           </div>
@@ -257,6 +338,7 @@ function Projects() {
           </button>
         </div>
       )}
+
     </main>
   );
 }

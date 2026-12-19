@@ -2,40 +2,49 @@
 /* =========================================
    MGP INVESTMENTS
    GLOBAL DESIGN SYSTEM
-   Architecture in Perspective
+   ARCHITECTURE IN PERSPECTIVE
+   CHARCOAL / LIMESTONE / BRASS
 ========================================= */
 
-/* TYPOGRAPHY */
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
 
 /* =========================================
    DESIGN TOKENS
 ========================================= */
 
 :root {
-  /* Brand colours */
+  /* BRAND COLOURS */
 
-  --color-espresso: #34210A;
-  --color-gold: #B98224;
-  --color-ivory: #F3E9DC;
-  --color-charcoal: #25211D;
-  --color-stone: #E8E1D8;
+  --color-espresso: #252A26;
+  --color-gold: #B69A63;
+  --color-ivory: #F3F0E8;
+  --color-charcoal: #252A26;
+  --color-stone: #DCD6C9;
   --color-white: #FFFFFF;
 
-  /* Supporting colours */
+  /* SUPPORTING COLOURS */
 
-  --color-muted: #81776C;
-  --color-border: rgba(52, 33, 10, 0.13);
-  --color-surface: #F8F4EE;
-  --color-surface-dark: #49351F;
+  --color-muted: #8D887D;
+  --color-border: rgba(37, 42, 38, 0.12);
 
-  /* Typography */
+  --color-surface: #FFFFFF;
+  --color-surface-dark: #343B35;
+  --color-surface-soft: #EAE6DC;
+
+  --color-accent-hover: #C5AC79;
+
+  /* TYPOGRAPHY */
 
   --font-body: 'DM Sans', sans-serif;
   --font-heading: 'Instrument Serif', Georgia, serif;
 
-  /* Compatibility aliases for existing components */
+  /* COMPATIBILITY ALIASES */
 
   --color-background: var(--color-ivory);
   --color-text: var(--color-charcoal);
@@ -45,25 +54,39 @@
   --color-accent: var(--color-gold);
 
   --border-color: var(--color-border);
-  --shadow-soft: 0 12px 35px rgba(52, 33, 10, 0.08);
+
+  /* SHADOWS */
+
+  --shadow-soft: 0 8px 28px rgba(37, 42, 38, 0.06);
+  --shadow-medium: 0 16px 45px rgba(37, 42, 38, 0.10);
+  --shadow-deep: 0 24px 65px rgba(20, 25, 21, 0.18);
+
+  /* LAYOUT */
 
   --container-width: 1440px;
-
-  /* Layout */
 
   --sidebar-expanded: 260px;
   --sidebar-collapsed: 76px;
 
-  /* Motion */
+  /* SIDEBAR TRANSITION */
 
-  --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --layout-transition:
+    650ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* GENERAL TRANSITIONS */
+
+  --transition-smooth:
+    0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 
 /* =========================================
    RESET
 ========================================= */
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -74,11 +97,12 @@ html {
 
 body {
   margin: 0;
+
   min-width: 320px;
   min-height: 100vh;
 
-  background: var(--color-ivory);
-  color: var(--color-charcoal);
+  background: var(--color-background);
+  color: var(--color-text);
 
   font-family: var(--font-body);
   font-size: 15px;
@@ -88,11 +112,13 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  overflow-x: hidden;
 }
 
 #root {
-  min-height: 100vh;
   width: 100%;
+  min-height: 100vh;
 }
 
 button,
@@ -130,8 +156,9 @@ ol {
   background: var(--color-espresso);
 }
 
+
 /* =========================================
-   TYPOGRAPHY
+   GLOBAL TYPOGRAPHY
 ========================================= */
 
 h1,
@@ -167,32 +194,110 @@ p {
   margin-top: 0;
 }
 
+
 /* =========================================
    APPLICATION LAYOUT
+   FIXED SIDEBAR / OFFSET MAIN CONTENT
 ========================================= */
 
 .app-shell {
-  min-height: 100vh;
+  position: relative;
+
   width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background: var(--color-background);
+
+  /*
+    Prevent horizontal overflow without
+    interfering with the fixed sidebar.
+  */
+
+  overflow-x: clip;
 }
+
+
+/* =========================================
+   MAIN CONTENT AREA
+========================================= */
 
 .app-main {
+  position: relative;
+
+  /*
+    Reserve the exact amount of horizontal
+    space occupied by the expanded sidebar.
+  */
+
+  width: calc(100% - var(--sidebar-expanded));
+
+  min-width: 0;
   min-height: 100vh;
+  min-height: 100dvh;
+
+  /*
+    Keep the main website immediately
+    to the right of the fixed sidebar.
+  */
+
   margin-left: var(--sidebar-expanded);
 
+  padding: 0;
+
+  background: var(--color-background);
+
+  /*
+    Animate the content area whenever
+    the sidebar changes width.
+  */
+
   transition:
-    margin-left var(--transition-smooth);
+    width var(--layout-transition),
+    margin-left var(--layout-transition);
+
+  /*
+    Container queries allow individual
+    sections to respond to the actual
+    available width of this content area.
+  */
+
+  container-name: app-layout;
+  container-type: inline-size;
 }
 
+
+/* =========================================
+   COLLAPSED SIDEBAR STATE
+========================================= */
+
 .app-main.is-collapsed {
+  width: calc(100% - var(--sidebar-collapsed));
+
   margin-left: var(--sidebar-collapsed);
 }
 
-/* Prevent horizontal overflow from animated sections */
+
+/* =========================================
+   CONTENT OVERFLOW PROTECTION
+========================================= */
 
 .app-main > * {
   min-width: 0;
+  max-width: 100%;
 }
+
+/*
+  Prevent images, videos and embedded
+  elements from forcing horizontal overflow.
+*/
+
+.app-main img,
+.app-main video,
+.app-main iframe {
+  max-width: 100%;
+}
+
 
 /* =========================================
    SHARED EDITORIAL ELEMENTS
@@ -213,22 +318,54 @@ p {
 .section-divider {
   width: 100%;
   height: 1px;
+
   background: var(--color-border);
 }
 
+
 /* =========================================
    RESPONSIVE LAYOUT
+   TABLET AND MOBILE
 ========================================= */
 
 @media (max-width: 900px) {
+
   html {
     scroll-padding-top: 90px;
   }
 
+  /*
+    On mobile, the sidebar becomes a
+    fixed overlay drawer.
+
+    The main content no longer reserves
+    horizontal space for the sidebar.
+  */
+
+  .app-shell {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
   .app-main,
   .app-main.is-collapsed {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
     margin-left: 0;
+
     padding-top: 70px;
+
+    transition: none;
+
+    container-name: app-layout;
+    container-type: inline-size;
   }
 
   h1 {
@@ -240,7 +377,13 @@ p {
   }
 }
 
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
 @media (max-width: 600px) {
+
   body {
     font-size: 14px;
   }
@@ -255,11 +398,13 @@ p {
   }
 }
 
+
 /* =========================================
    REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   html {
     scroll-behavior: auto;
   }

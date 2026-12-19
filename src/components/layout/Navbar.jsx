@@ -7,14 +7,18 @@ import {
   Building2,
   Layers3,
   Info,
-  PanelLeftClose,
-  PanelLeftOpen,
+  ChevronsLeft,
+  ChevronsRight,
   Menu,
   X,
-  ArrowUpRight,
 } from 'lucide-react';
 
 import './Navbar.css';
+
+
+/* =========================================
+   NAVIGATION CONFIGURATION
+========================================= */
 
 const navigationLinks = [
   {
@@ -40,6 +44,11 @@ const navigationLinks = [
   },
 ];
 
+
+/* =========================================
+   NAVBAR COMPONENT
+========================================= */
+
 function Navbar({ collapsed, onToggle }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -49,8 +58,12 @@ function Navbar({ collapsed, onToggle }) {
 
   return (
     <>
-      {/* Mobile navigation bar */}
+      {/* =====================================
+          MOBILE TOP BAR
+      ===================================== */}
+
       <div className="mobile-topbar">
+
         <Link
           to="/"
           className="mobile-brand"
@@ -65,7 +78,9 @@ function Navbar({ collapsed, onToggle }) {
 
         <button
           type="button"
-          className="mobile-menu-toggle"
+          className={`mobile-menu-toggle ${
+            mobileOpen ? 'is-open' : ''
+          }`}
           onClick={() => setMobileOpen((previous) => !previous)}
           aria-label={
             mobileOpen
@@ -74,11 +89,20 @@ function Navbar({ collapsed, onToggle }) {
           }
           aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          {mobileOpen ? (
+            <X size={22} strokeWidth={1.8} />
+          ) : (
+            <Menu size={22} strokeWidth={1.8} />
+          )}
         </button>
+
       </div>
 
-      {/* Mobile backdrop */}
+
+      {/* =====================================
+          MOBILE BACKDROP
+      ===================================== */}
+
       {mobileOpen && (
         <button
           type="button"
@@ -88,48 +112,96 @@ function Navbar({ collapsed, onToggle }) {
         />
       )}
 
-      {/* Sidebar */}
+
+      {/* =====================================
+          MAIN SIDEBAR
+      ===================================== */}
+
       <aside
         className={`sidebar ${
           collapsed ? 'sidebar-collapsed' : ''
         } ${mobileOpen ? 'sidebar-mobile-open' : ''}`}
+        aria-label="Main navigation"
       >
+
+        {/* =================================
+            BRAND AREA
+        ================================= */}
+
         <div className="sidebar-top">
+
           <Link
             to="/"
             className="sidebar-brand"
             onClick={closeMobileMenu}
             aria-label="MGP Investments home"
           >
-            <img
-              src="/images/mgp-logo.jpg"
-              alt="MGP Investments"
-              className="sidebar-logo"
-            />
+            <span className="sidebar-logo-stage">
+              <span className="sidebar-logo-glow" />
+
+              <img
+                src="/images/mgp-logo.jpg"
+                alt="MGP Investments"
+                className="sidebar-logo"
+              />
+            </span>
           </Link>
+
+
+          {/* COLLAPSE CONTROL */}
 
           <button
             type="button"
             className="sidebar-collapse-toggle"
             onClick={onToggle}
             aria-label={
-              collapsed ? 'Expand sidebar' : 'Collapse sidebar'
+              collapsed
+                ? 'Expand sidebar'
+                : 'Collapse sidebar'
             }
-            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            title={
+              collapsed
+                ? 'Expand sidebar'
+                : 'Collapse sidebar'
+            }
           >
             {collapsed ? (
-              <PanelLeftOpen size={18} />
+              <ChevronsRight
+                size={21}
+                strokeWidth={1.8}
+              />
             ) : (
-              <PanelLeftClose size={18} />
+              <ChevronsLeft
+                size={21}
+                strokeWidth={1.8}
+              />
             )}
           </button>
+
         </div>
 
-        <div className="sidebar-section-label">
-          NAVIGATION
+
+        {/* =================================
+            NAVIGATION INTRODUCTION
+        ================================= */}
+
+        <div className="sidebar-section-heading">
+
+          <span className="sidebar-section-line" />
+
+          <span className="sidebar-section-label">
+            EXPLORE MGP
+          </span>
+
         </div>
+
+
+        {/* =================================
+            NAVIGATION LINKS
+        ================================= */}
 
         <nav className="sidebar-navigation">
+
           {navigationLinks.map((item) => {
             const Icon = item.icon;
 
@@ -143,12 +215,17 @@ function Navbar({ collapsed, onToggle }) {
                   title={collapsed ? item.label : undefined}
                 >
                   <span className="sidebar-link-icon">
-                    <Icon size={19} strokeWidth={1.7} />
+                    <Icon
+                      size={20}
+                      strokeWidth={1.65}
+                    />
                   </span>
 
                   <span className="sidebar-link-label">
                     {item.label}
                   </span>
+
+                  <span className="sidebar-link-glow" />
                 </Link>
               );
             }
@@ -165,23 +242,39 @@ function Navbar({ collapsed, onToggle }) {
                 title={collapsed ? item.label : undefined}
               >
                 <span className="sidebar-link-icon">
-                  <Icon size={19} strokeWidth={1.7} />
+                  <Icon
+                    size={20}
+                    strokeWidth={1.65}
+                  />
                 </span>
 
                 <span className="sidebar-link-label">
                   {item.label}
                 </span>
 
+                <span className="sidebar-link-glow" />
+
                 <span className="sidebar-active-indicator" />
               </NavLink>
             );
           })}
+
         </nav>
 
+
+        {/* =================================
+            SIDEBAR FOOTER
+        ================================= */}
+
         <div className="sidebar-bottom">
+
           <div className="sidebar-divider" />
 
+
+          {/* BRAND STATEMENT */}
+
           <div className="sidebar-note">
+
             <span className="sidebar-note-label">
               OUR PERSPECTIVE
             </span>
@@ -191,27 +284,26 @@ function Navbar({ collapsed, onToggle }) {
               <br />
               Investing in possibility.
             </p>
+
+            <span className="sidebar-note-accent" />
+
           </div>
 
-          <Link
-            to="/#what-we-do"
-            className="sidebar-enquiry"
-            onClick={closeMobileMenu}
-            title={collapsed ? 'Explore our services' : undefined}
-          >
-            <span className="sidebar-enquiry-icon">
-              <ArrowUpRight size={18} />
-            </span>
 
-            <span className="sidebar-enquiry-label">
-              Explore our work
-            </span>
-          </Link>
+          {/* COPYRIGHT */}
 
           <div className="sidebar-copyright">
-            © MGP INVESTMENTS
+            <span className="sidebar-copyright-symbol">
+              ©
+            </span>
+
+            <span>
+              MGP INVESTMENTS
+            </span>
           </div>
+
         </div>
+
       </aside>
     </>
   );

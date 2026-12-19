@@ -1,12 +1,14 @@
 
 import { useEffect, useRef, useState } from "react";
+
 import {
   House,
-  HardHat,
+  TrendingUp,
   Handshake,
   Building2,
   Sparkles,
 } from "lucide-react";
+
 import "./OurJourney.css";
 
 const journeyStages = [
@@ -31,7 +33,7 @@ const journeyStages = [
     description:
       "As our ambitions grew, so did our capabilities. We expanded into construction management, strengthening our involvement in project quality, coordination, and efficiency.",
     detail: "More capability. Greater control. Stronger foundations.",
-    icon: HardHat,
+    icon: TrendingUp,
     position: 0.34,
   },
   {
@@ -87,13 +89,6 @@ function OurJourney() {
 
   const [activeStage, setActiveStage] = useState(0);
 
-  /*
-   * UPDATE THE ROADMAP VISUALS
-   *
-   * The road, moving marker and vertical progress indicator
-   * all use the same scroll progress value.
-   */
-
   const updateVisuals = (progressValue) => {
     const journey = journeyRef.current;
     const road = roadRef.current;
@@ -104,12 +99,9 @@ function OurJourney() {
 
     const progress = clamp(progressValue);
 
-    road.style.strokeDashoffset =
-      roadLength * (1 - progress);
+    road.style.strokeDashoffset = roadLength * (1 - progress);
 
-    const point = road.getPointAtLength(
-      roadLength * progress
-    );
+    const point = road.getPointAtLength(roadLength * progress);
 
     marker.setAttribute(
       "transform",
@@ -126,13 +118,10 @@ function OurJourney() {
   };
 
   /*
-   * SCROLL-DRIVEN EXPERIENCE
+   * DESKTOP SCROLL EXPERIENCE
    *
-   * Desktop:
-   * Native page scrolling controls the journey.
-   *
-   * Tablet and mobile:
-   * The section uses normal document flow.
+   * Page scroll controls the road, marker,
+   * active milestone and vertical progress indicator.
    */
 
   useEffect(() => {
@@ -146,7 +135,6 @@ function OurJourney() {
     let lastProgress = -1;
 
     const desktopMedia = window.matchMedia(DESKTOP_QUERY);
-
     const roadLength = road.getTotalLength();
 
     roadLengthRef.current = roadLength;
@@ -156,25 +144,12 @@ function OurJourney() {
 
     updateVisuals(journeyStages[0].position);
 
-    /*
-     * Determine how far the page can scroll while the
-     * sticky stage remains pinned.
-     *
-     * Track height minus sticky stage height gives the
-     * actual available scroll distance.
-     */
-
-    const getScrollDistance = () => {
-      return Math.max(
-        0,
-        journey.offsetHeight - stickyStage.offsetHeight
-      );
-    };
+    const getScrollDistance = () =>
+      Math.max(0, journey.offsetHeight - stickyStage.offsetHeight);
 
     const updateJourney = () => {
       animationFrame = null;
 
-      // The pinned experience is disabled below 901px.
       if (!desktopMedia.matches) return;
 
       const scrollDistance = getScrollDistance();
@@ -187,19 +162,11 @@ function OurJourney() {
         -trackRect.top / scrollDistance
       );
 
-      if (Math.abs(progress - lastProgress) < 0.0005) {
-        return;
-      }
+      if (Math.abs(progress - lastProgress) < 0.0005) return;
 
       lastProgress = progress;
 
       updateVisuals(progress);
-
-      /*
-       * Switch chapters at their corresponding roadmap
-       * positions. The story card and navigation update
-       * together.
-       */
 
       let nextStage = 0;
 
@@ -218,9 +185,7 @@ function OurJourney() {
     const requestJourneyUpdate = () => {
       if (animationFrame !== null) return;
 
-      animationFrame = window.requestAnimationFrame(
-        updateJourney
-      );
+      animationFrame = window.requestAnimationFrame(updateJourney);
     };
 
     const handleBreakpointChange = () => {
@@ -234,27 +199,14 @@ function OurJourney() {
       requestJourneyUpdate();
     };
 
-    /*
-     * Keep measurements current when the viewport changes
-     * or the surrounding layout changes size.
-     */
+    window.addEventListener("scroll", requestJourneyUpdate, {
+      passive: true,
+    });
 
-    window.addEventListener(
-      "scroll",
-      requestJourneyUpdate,
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "resize",
-      requestJourneyUpdate
-    );
+    window.addEventListener("resize", requestJourneyUpdate);
 
     if (desktopMedia.addEventListener) {
-      desktopMedia.addEventListener(
-        "change",
-        handleBreakpointChange
-      );
+      desktopMedia.addEventListener("change", handleBreakpointChange);
     } else {
       desktopMedia.addListener(handleBreakpointChange);
     }
@@ -278,15 +230,8 @@ function OurJourney() {
         window.cancelAnimationFrame(animationFrame);
       }
 
-      window.removeEventListener(
-        "scroll",
-        requestJourneyUpdate
-      );
-
-      window.removeEventListener(
-        "resize",
-        requestJourneyUpdate
-      );
+      window.removeEventListener("scroll", requestJourneyUpdate);
+      window.removeEventListener("resize", requestJourneyUpdate);
 
       if (desktopMedia.removeEventListener) {
         desktopMedia.removeEventListener(
@@ -303,14 +248,6 @@ function OurJourney() {
 
   /*
    * MANUAL MILESTONE NAVIGATION
-   *
-   * Desktop:
-   * Scroll smoothly to the selected milestone's position
-   * within the pinned section.
-   *
-   * Tablet and mobile:
-   * Select the chapter directly without trying to pin
-   * or calculate a desktop scroll destination.
    */
 
   const goToStage = (index) => {
@@ -325,17 +262,12 @@ function OurJourney() {
     );
 
     const stage = journeyStages[clampedIndex];
-
-    const desktopMode = window.matchMedia(
-      DESKTOP_QUERY
-    ).matches;
+    const desktopMode = window.matchMedia(DESKTOP_QUERY).matches;
 
     if (!desktopMode) {
       activeStageRef.current = clampedIndex;
       setActiveStage(clampedIndex);
-
       updateVisuals(stage.position);
-
       return;
     }
 
@@ -347,8 +279,7 @@ function OurJourney() {
     if (scrollDistance <= 0) return;
 
     const trackTop =
-      window.scrollY +
-      journey.getBoundingClientRect().top;
+      window.scrollY + journey.getBoundingClientRect().top;
 
     const targetScroll =
       trackTop + stage.position * scrollDistance;
@@ -373,7 +304,7 @@ function OurJourney() {
       id="journey"
       aria-label="Our company journey"
     >
-      {/* SECTION INTRODUCTION */}
+      {/* INTRODUCTION */}
 
       <div className="journey-intro">
         <div className="journey-intro-main">
@@ -404,21 +335,22 @@ function OurJourney() {
 
       {/* SCROLL-DRIVEN JOURNEY */}
 
-      <div
-        className="journey-scroll-track"
-        ref={journeyRef}
-      >
+      <div className="journey-scroll-track" ref={journeyRef}>
         <div
           className="journey-sticky-stage"
           ref={stickyStageRef}
         >
           <div className="journey-stage-inner">
-            {/* LEFT: ROADMAP */}
+            {/* ROADMAP */}
 
             <div className="journey-map-panel">
+              <div className="journey-panel-index">
+                <span>01 / 04</span>
+                <span>THE MGP STORY</span>
+              </div>
+
               <div className="journey-map-heading">
                 <span>THE ROAD SO FAR</span>
-
                 <span className="journey-map-subtitle">
                   Follow our progress
                 </span>
@@ -426,6 +358,14 @@ function OurJourney() {
 
               <div className="journey-map">
                 <div className="journey-map-glow" />
+
+                <div className="journey-map-coordinate journey-map-coordinate-top">
+                  MGP / DEVELOPMENT
+                </div>
+
+                <div className="journey-map-coordinate journey-map-coordinate-bottom">
+                  BUILT ON PROGRESS
+                </div>
 
                 <svg
                   className="journey-road-svg"
@@ -441,15 +381,8 @@ function OurJourney() {
                       x2="100%"
                       y2="0%"
                     >
-                      <stop
-                        offset="0%"
-                        stopColor="#B98224"
-                      />
-
-                      <stop
-                        offset="100%"
-                        stopColor="#E3BE76"
-                      />
+                      <stop offset="0%" stopColor="#9C793E" />
+                      <stop offset="100%" stopColor="#D8BD85" />
                     </linearGradient>
 
                     <filter
@@ -471,7 +404,7 @@ function OurJourney() {
                     </filter>
                   </defs>
 
-                  {/* DECORATIVE MAP LINES */}
+                  {/* MAP CONTOURS */}
 
                   <path
                     className="journey-map-contour"
@@ -515,14 +448,13 @@ function OurJourney() {
                       <g
                         key={stage.id}
                         className={`journey-road-stop ${
-                          activeStage === index
-                            ? "is-active"
-                            : ""
+                          activeStage === index ? "is-active" : ""
                         }`}
                         onClick={() => goToStage(index)}
                         role="button"
                         tabIndex={0}
                         aria-label={`Explore ${stage.title}`}
+                        aria-pressed={activeStage === index}
                         onKeyDown={(event) => {
                           if (
                             event.key === "Enter" ||
@@ -597,9 +529,7 @@ function OurJourney() {
                     key={stage.id}
                     type="button"
                     className={`journey-milestone-button ${
-                      activeStage === index
-                        ? "is-active"
-                        : ""
+                      activeStage === index ? "is-active" : ""
                     }`}
                     onClick={() => goToStage(index)}
                     aria-current={
@@ -614,9 +544,14 @@ function OurJourney() {
                   </button>
                 ))}
               </div>
+
+              <div className="journey-panel-footnote">
+                <span className="journey-panel-footnote-line" />
+                <span>OUR STORY IS STILL UNFOLDING</span>
+              </div>
             </div>
 
-            {/* RIGHT: STORY PANEL */}
+            {/* STORY PANEL */}
 
             <div
               className="journey-story-panel"
@@ -639,12 +574,9 @@ function OurJourney() {
                 key={currentStage.id}
               >
                 <div className="journey-story-icon">
-                  <CurrentIcon
-                    size={25}
-                    strokeWidth={1.5}
-                  />
-
+                  <CurrentIcon size={25} strokeWidth={1.6} />
                   <span className="journey-icon-orbit" />
+                  <span className="journey-icon-corner" />
                 </div>
 
                 <span className="journey-story-label">
@@ -652,7 +584,6 @@ function OurJourney() {
                 </span>
 
                 <h3>{currentStage.title}</h3>
-
                 <h4>{currentStage.headline}</h4>
 
                 <p>{currentStage.description}</p>
@@ -669,24 +600,33 @@ function OurJourney() {
                     className="journey-story-progress-fill"
                     style={{
                       width: `${
-                        ((activeStage + 1) /
-                          journeyStages.length) *
+                        ((activeStage + 1) / journeyStages.length) *
                         100
                       }%`,
                     }}
                   />
                 </div>
 
-                <span className="journey-story-footer-label">
-                  {activeStage === journeyStages.length - 1
-                    ? "The journey continues"
-                    : "Next chapter ahead"}
-                </span>
+                <div className="journey-story-footer-meta">
+                  <span className="journey-story-footer-label">
+                    {activeStage === journeyStages.length - 1
+                      ? "The journey continues"
+                      : "Next chapter ahead"}
+                  </span>
+
+                  <span className="journey-story-footer-number">
+                    {currentStage.number}
+                  </span>
+                </div>
               </div>
+
+              <span className="journey-story-watermark">
+                MGP
+              </span>
             </div>
           </div>
 
-          {/* VISUAL SCROLL INDICATOR */}
+          {/* SCROLL INDICATOR */}
 
           <div className="journey-scroll-progress">
             <span className="journey-scroll-progress-fill" />

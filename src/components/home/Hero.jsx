@@ -1,14 +1,36 @@
 
-import { ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ArrowDownRight,
+} from 'lucide-react';
+
 import { Link } from 'react-router-dom';
 
 import './Hero.css';
+
+/* =========================================
+   MGP INVESTMENTS
+   HOMEPAGE HERO
+   ARCHITECTURAL EDITORIAL DIRECTION
+========================================= */
 
 function Hero() {
   return (
     <section className="hero">
 
-      <div className="hero-background-detail" aria-hidden="true" />
+      {/* BACKGROUND DETAIL */}
+
+      <div
+        className="hero-background-detail"
+        aria-hidden="true"
+      />
+
+      <div
+        className="hero-background-orb"
+        aria-hidden="true"
+      />
+
+      {/* MAIN HERO LAYOUT */}
 
       <div className="hero-container">
 
@@ -18,8 +40,13 @@ function Hero() {
 
           <span className="hero-eyebrow">
             <span className="hero-eyebrow-line" />
+
             MGP INVESTMENTS
-            <span className="hero-eyebrow-divider">/</span>
+
+            <span className="hero-eyebrow-divider">
+              /
+            </span>
+
             LESOTHO
           </span>
 
@@ -37,13 +64,29 @@ function Hero() {
             people live and the communities they belong to.
           </p>
 
+          {/* POSITIONING */}
+
           <div className="hero-positioning">
+
             <span>PROPERTY DEVELOPMENT</span>
-            <span className="hero-positioning-dot" />
+
+            <span
+              className="hero-positioning-dot"
+              aria-hidden="true"
+            />
+
             <span>INVESTMENT</span>
-            <span className="hero-positioning-dot" />
+
+            <span
+              className="hero-positioning-dot"
+              aria-hidden="true"
+            />
+
             <span>PARTNERSHIPS</span>
+
           </div>
+
+          {/* CALLS TO ACTION */}
 
           <div className="hero-actions">
 
@@ -51,7 +94,8 @@ function Hero() {
               to="/contact"
               className="hero-button-primary"
             >
-              Partner with Us
+              <span>Partner with Us</span>
+
               <ArrowUpRight size={19} />
             </Link>
 
@@ -59,7 +103,8 @@ function Hero() {
               to="/projects"
               className="hero-button-secondary"
             >
-              Explore Our Projects
+              <span>Explore Our Projects</span>
+
               <span className="hero-button-arrow">
                 <ArrowUpRight size={17} />
               </span>
@@ -74,6 +119,13 @@ function Hero() {
 
         <div className="hero-visual">
 
+          {/* WARM SHADOW / OFFSET DEPTH */}
+
+          <div
+            className="hero-image-shadow"
+            aria-hidden="true"
+          />
+
           <div className="hero-image-frame">
 
             <img
@@ -82,7 +134,23 @@ function Hero() {
               className="hero-image"
             />
 
-            <div className="hero-image-overlay" />
+            <div
+              className="hero-image-overlay"
+              aria-hidden="true"
+            />
+
+            {/* IMAGE TOP DETAIL */}
+
+            <div className="hero-image-topline">
+
+              <span className="hero-image-topline-label">
+                MGP
+              </span>
+
+            </div>
+
+
+            {/* IMAGE CAPTION */}
 
             <div className="hero-image-caption">
 
@@ -100,7 +168,13 @@ function Hero() {
 
           </div>
 
-          <div className="hero-image-decoration" />
+
+          {/* IMAGE BASE DETAIL */}
+
+          <div
+            className="hero-image-base"
+            aria-hidden="true"
+          />
 
         </div>
 
@@ -114,6 +188,7 @@ function Hero() {
         className="hero-scroll"
       >
         <span>DISCOVER MGP</span>
+
         <ArrowDownRight size={17} />
       </Link>
 

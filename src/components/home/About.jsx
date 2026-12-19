@@ -1,22 +1,30 @@
-
 import { useState } from 'react';
+
 import {
   ArrowUpRight,
+  ArrowRight,
   Eye,
   Target,
   Award,
   Lightbulb,
-  RotateCw,
   BriefcaseBusiness,
 } from 'lucide-react';
 
 import './About.css';
+
+/* =========================================
+   COMPANY STATISTICS
+========================================= */
 
 const companyStats = [
   { figure: '5+', label: 'Years Experience' },
   { figure: '100%', label: 'Client Satisfaction' },
   { figure: '50M+', label: 'Project Value' },
 ];
+
+/* =========================================
+   COMPANY VALUES
+========================================= */
 
 const companyValues = [
   {
@@ -44,6 +52,10 @@ const companyValues = [
     icon: Lightbulb,
   },
 ];
+
+/* =========================================
+   LEADERSHIP TEAM
+========================================= */
 
 const teamMembers = [
   {
@@ -84,6 +96,10 @@ const teamMembers = [
   },
 ];
 
+/* =========================================
+   LEADERSHIP CARD
+========================================= */
+
 function TeamCard({ member }) {
   const [isFlipped, setIsFlipped] = useState(false);
 
@@ -99,19 +115,22 @@ function TeamCard({ member }) {
         type="button"
         className="about-team-card-button"
         onClick={toggleCard}
+        aria-pressed={isFlipped}
         aria-label={
           isFlipped
-            ? `Show ${member.name}'s photograph`
-            : `View ${member.name}'s profile`
+            ? `Return to ${member.name}'s portrait`
+            : `View ${member.name}'s leadership profile`
         }
-        aria-pressed={isFlipped}
       >
         <span className="about-team-card-inner">
+
+          {/* CARD FRONT */}
+
           <span
             className="about-team-card-front"
             aria-hidden={isFlipped}
           >
-            <span className="about-team-card-visual">
+            <span className="about-team-card-portrait">
               <img
                 src={member.image}
                 alt={member.name}
@@ -122,30 +141,28 @@ function TeamCard({ member }) {
 
             <span className="about-team-card-info">
               <span className="about-team-member-details">
-                <span className="about-team-member-role">
-                  {member.role}
-                </span>
-
                 <span className="about-team-member-name">
                   {member.name}
                 </span>
+
+                <span className="about-team-member-role">
+                  {member.role}
+                </span>
               </span>
 
-              <span className="about-team-card-action-icon">
-                <RotateCw size={17} strokeWidth={1.7} />
+              <span className="about-team-card-action" aria-hidden="true">
+                <ArrowRight size={23} strokeWidth={1.5} />
               </span>
             </span>
           </span>
+
+          {/* CARD BACK */}
 
           <span
             className="about-team-card-back"
             aria-hidden={!isFlipped}
           >
             <span className="about-team-back-heading">
-              <span className="about-team-back-eyebrow">
-                MGP INVESTMENTS
-              </span>
-
               <span className="about-team-back-name">
                 {member.name}
               </span>
@@ -164,10 +181,11 @@ function TeamCard({ member }) {
             <span className="about-team-experience">
               <span className="about-team-experience-heading">
                 <BriefcaseBusiness
-                  size={16}
+                  size={17}
                   strokeWidth={1.8}
                 />
-                <span>Areas of Experience</span>
+
+                <span>Experience & Expertise</span>
               </span>
 
               <span className="about-team-highlights">
@@ -183,22 +201,26 @@ function TeamCard({ member }) {
             </span>
 
             <span className="about-team-back-footer">
-              <RotateCw size={17} strokeWidth={1.7} />
+              <span>RETURN TO PORTRAIT</span>
+              <ArrowUpRight size={16} strokeWidth={1.7} />
             </span>
           </span>
+
         </span>
       </button>
     </article>
   );
 }
 
+/* =========================================
+   ABOUT PAGE
+========================================= */
+
 function About() {
   return (
     <main className="about-page" id="about-top">
 
-      {/* =========================================
-          01. ABOUT MGP INVESTMENTS
-      ========================================= */}
+      {/* ABOUT MGP INVESTMENTS */}
 
       <section className="about-hero">
         <div className="about-hero-container">
@@ -226,23 +248,23 @@ function About() {
           </div>
 
           <div className="about-hero-visual">
-            <img
-              src="/images/About%20section/the-team.jpg"
-              alt="The MGP Investments team"
-              className="about-hero-image"
-            />
-          </div>
-        </div>
+            <div className="about-hero-image-wrap">
+              <img
+                src="/images/About%20section/the-team.jpg"
+                alt="The MGP Investments team"
+                className="about-hero-image"
+              />
+            </div>
 
-        <div className="about-hero-bottom">
-          <span>REAL ESTATE DEVELOPMENT</span>
-          <span>LESOTHO</span>
+            <div className="about-hero-image-caption">
+              <span>THE PEOPLE BEHIND MGP</span>
+              <span className="about-hero-caption-line" />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* =========================================
-          02. WHO WE ARE
-      ========================================= */}
+      {/* WHO WE ARE */}
 
       <section className="about-overview" id="our-story">
         <div className="about-section-container">
@@ -257,9 +279,24 @@ function About() {
                 A vision for
                 <span> better living.</span>
               </h2>
+
+              <div
+                className="about-overview-coordinate"
+                aria-hidden="true"
+              >
+                <span>MG</span>
+                <span>PROPERTY & DEVELOPMENT</span>
+              </div>
             </div>
 
             <div className="about-overview-copy">
+              <span
+                className="about-overview-copy-index"
+                aria-hidden="true"
+              >
+                OUR APPROACH
+              </span>
+
               <p>
                 MGP Investments is a forward-thinking real estate
                 development company dedicated to creating innovative,
@@ -289,11 +326,23 @@ function About() {
             ))}
           </div>
         </div>
+
+        <div
+          className="about-overview-orbit about-overview-orbit-one"
+          aria-hidden="true"
+        />
+
+        <div
+          className="about-overview-orbit about-overview-orbit-two"
+          aria-hidden="true"
+        />
+
+        <span className="about-overview-side-label" aria-hidden="true">
+          DEVELOPING WITH PURPOSE
+        </span>
       </section>
 
-      {/* =========================================
-          03. THE PEOPLE BEHIND MGP
-      ========================================= */}
+      {/* THE PEOPLE BEHIND MGP */}
 
       <section className="about-team" id="our-team">
         <div className="about-section-container">
@@ -305,30 +354,29 @@ function About() {
               </span>
 
               <h2>
-                Meet our <span>team.</span>
+                Meet the people
+                <span> behind the vision.</span>
               </h2>
             </div>
 
-            <p>
-              Meet the people bringing experience, direction and
-              dedication to MGP Investments.
-            </p>
+            <div className="about-team-intro">
+              <p>
+                Strong developments begin with people who understand
+                the work behind them. Get to know the leadership,
+                experience and expertise guiding MGP Investments.
+              </p>
+            </div>
           </div>
 
           <div className="about-team-grid">
             {teamMembers.map((member) => (
-              <TeamCard
-                key={member.name}
-                member={member}
-              />
+              <TeamCard member={member} key={member.name} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* =========================================
-          04. WHAT GUIDES US
-      ========================================= */}
+      {/* WHAT GUIDES US */}
 
       <section className="about-values" id="our-values">
         <div className="about-section-container">
@@ -360,10 +408,8 @@ function About() {
                   className="about-value-card"
                   key={value.title}
                 >
-                  <div className="about-value-card-top">
-                    <span className="about-value-icon">
-                      <Icon size={22} strokeWidth={1.7} />
-                    </span>
+                  <div className="about-value-icon">
+                    <Icon size={21} strokeWidth={1.7} />
                   </div>
 
                   <div className="about-value-card-content">
@@ -379,21 +425,18 @@ function About() {
         </div>
       </section>
 
-      {/* =========================================
-          CONTACT INVITATION
-      ========================================= */}
+      {/* CONTACT INVITATION */}
 
       <section className="about-contact">
         <div className="about-contact-container">
-          <div>
+          <div className="about-contact-content">
             <span className="about-contact-eyebrow">
               LET’S BUILD SOMETHING MEANINGFUL
             </span>
 
             <h2>
               Have a vision?
-              <br />
-              Let’s bring it to life.
+              <span> Let’s bring it to life.</span>
             </h2>
 
             <p>
@@ -405,8 +448,8 @@ function About() {
           </div>
 
           <a href="/contact" className="about-contact-button">
-            Make an Enquiry
-            <ArrowUpRight size={18} />
+            <span>Make an Enquiry</span>
+            <ArrowUpRight size={17} />
           </a>
         </div>
       </section>

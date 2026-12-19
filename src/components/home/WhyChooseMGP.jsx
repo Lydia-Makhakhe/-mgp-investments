@@ -1,3 +1,4 @@
+
 import {
   ShieldCheck,
   ChartNoAxesCombined,
@@ -16,6 +17,7 @@ const reasons = [
     description:
       "Rigorous quality control and top-tier contractors keep construction to a premium standard.",
     icon: ShieldCheck,
+    category: "OUR STANDARD",
   },
   {
     number: "02",
@@ -23,6 +25,7 @@ const reasons = [
     description:
       "Strategic, market-driven development that creates lasting value for owners and investors.",
     icon: ChartNoAxesCombined,
+    category: "OUR APPROACH",
   },
   {
     number: "03",
@@ -30,6 +33,7 @@ const reasons = [
     description:
       "A network of architects, engineers and contractors enables efficient project delivery.",
     icon: Handshake,
+    category: "OUR NETWORK",
   },
   {
     number: "04",
@@ -37,6 +41,7 @@ const reasons = [
     description:
       "Deep understanding of Lesotho's property market guides every investment decision.",
     icon: MapPinned,
+    category: "OUR INSIGHT",
   },
   {
     number: "05",
@@ -44,6 +49,7 @@ const reasons = [
     description:
       "Modern construction techniques and sustainable practices make future-proof homes.",
     icon: Lightbulb,
+    category: "OUR THINKING",
   },
   {
     number: "06",
@@ -51,6 +57,7 @@ const reasons = [
     description:
       "A clear plan for sustainable growth and thriving communities across Lesotho.",
     icon: TrendingUp,
+    category: "OUR DIRECTION",
   },
 ];
 
@@ -59,7 +66,8 @@ function WhyChooseMGP() {
     <section className="why-mgp" id="why-choose-mgp">
       <div className="why-mgp-container">
 
-        {/* Section introduction */}
+        {/* INTRODUCTION */}
+
         <div className="why-mgp-intro">
           <div className="why-mgp-heading">
             <span className="why-mgp-eyebrow">
@@ -67,30 +75,64 @@ function WhyChooseMGP() {
             </span>
 
             <h2>
-              Why choose <span>MGP?</span>
+              Built on more
+              <span> than good intentions.</span>
             </h2>
           </div>
 
           <div className="why-mgp-description">
-            <span className="why-mgp-accent-line"></span>
+            <span className="why-mgp-accent-line" />
 
-            <p>
-              Proven expertise, a modern approach and a commitment to
-              long-term wealth creation through quality property.
-            </p>
+            <div>
+              <span className="why-mgp-description-label">
+                WHAT DEFINES US
+              </span>
+
+              <p>
+                Our work is grounded in sound judgement, trusted
+                expertise and a commitment to creating lasting
+                value through property.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Reasons grid */}
+        {/* SECTION DIVIDER */}
+
+        <div className="why-mgp-divider">
+          <span className="why-mgp-divider-label">
+            THE PRINCIPLES BEHIND OUR WORK
+          </span>
+
+          <span className="why-mgp-divider-line" />
+
+          <span className="why-mgp-divider-count">
+           
+          </span>
+        </div>
+
+        {/* REASONS GRID */}
+
         <div className="why-mgp-grid">
           {reasons.map((reason) => {
             const Icon = reason.icon;
 
             return (
-              <article className="why-mgp-card" key={reason.number}>
+              <article
+                className="why-mgp-card"
+                key={reason.number}
+              >
+                <span className="why-mgp-card-background-number">
+                  {reason.number}
+                </span>
+
                 <div className="why-mgp-card-top">
-                  <div className="why-mgp-icon">
-                    <Icon size={23} strokeWidth={1.6} />
+                  <div className="why-mgp-icon-wrap">
+                    <Icon
+                      className="why-mgp-icon"
+                      size={24}
+                      strokeWidth={1.5}
+                    />
                   </div>
 
                   <span className="why-mgp-number">
@@ -99,15 +141,42 @@ function WhyChooseMGP() {
                 </div>
 
                 <div className="why-mgp-card-content">
+                  <span className="why-mgp-card-category">
+                    {reason.category}
+                  </span>
+
                   <h3>{reason.title}</h3>
 
                   <p>{reason.description}</p>
                 </div>
 
-                <span className="why-mgp-card-accent"></span>
+                <div className="why-mgp-card-bottom">
+                  <span className="why-mgp-card-accent" />
+
+                  <span className="why-mgp-card-index">
+                    MGP / {reason.number}
+                  </span>
+                </div>
               </article>
             );
           })}
+        </div>
+
+        {/* CLOSING STATEMENT */}
+
+        <div className="why-mgp-closing">
+          <div className="why-mgp-closing-main">
+            <span className="why-mgp-closing-mark" />
+
+            <p>
+              The right foundations.
+              <span> The right direction.</span>
+            </p>
+          </div>
+
+          <span className="why-mgp-closing-caption">
+            MGP INVESTMENTS / BUILT WITH INTENTION
+          </span>
         </div>
 
       </div>
