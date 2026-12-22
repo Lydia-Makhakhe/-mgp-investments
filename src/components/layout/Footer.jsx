@@ -3,21 +3,19 @@ import { Link } from 'react-router-dom';
 
 import {
   ArrowUpRight,
+  ArrowUp,
   Phone,
   Mail,
   MapPin,
-  ArrowUp,
 } from 'lucide-react';
 
 import './Footer.css';
 
 const quickLinks = [
   { label: 'Home', to: '/' },
-  { label: 'Services', to: '/services' },
+  { label: 'Services', to: '/#what-we-do' },
   { label: 'About Us', to: '/about' },
-  { label: 'Investments', to: '/investments' },
   { label: 'Projects', to: '/projects' },
-  { label: 'Contact', to: '/contact' },
 ];
 
 const legalLinks = [
@@ -33,8 +31,8 @@ function InstagramIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="17"
-      height="17"
+      width="16"
+      height="16"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.7"
@@ -44,7 +42,13 @@ function InstagramIcon() {
     >
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+      <circle
+        cx="17.5"
+        cy="6.5"
+        r="0.8"
+        fill="currentColor"
+        stroke="none"
+      />
     </svg>
   );
 }
@@ -53,8 +57,8 @@ function FacebookIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="17"
-      height="17"
+      width="16"
+      height="16"
       fill="currentColor"
       aria-hidden="true"
     >
@@ -62,7 +66,6 @@ function FacebookIcon() {
     </svg>
   );
 }
-
 
 /* =========================================
    FOOTER COMPONENT
@@ -74,14 +77,13 @@ function Footer() {
   return (
     <footer className="site-footer">
 
-      <div className="footer-background-grid" aria-hidden="true" />
-      <div className="footer-background-glow" aria-hidden="true" />
-
       <div className="footer-container">
 
-        {/* BRAND */}
+        {/* MAIN FOOTER */}
 
         <div className="footer-main">
+
+          {/* BRAND */}
 
           <div className="footer-brand">
 
@@ -102,8 +104,7 @@ function Footer() {
             </span>
 
             <p className="footer-tagline">
-              Providing quality residences for Lesotho.
-              <span>Your housing solution.</span>
+              Creating quality residences for Lesotho.
             </p>
 
             <div className="footer-socials">
@@ -132,20 +133,21 @@ function Footer() {
 
           </div>
 
-
-          {/* QUICK LINKS */}
+          {/* EXPLORE */}
 
           <div className="footer-column">
 
-            <div className="footer-column-heading">
-              <span className="footer-column-index">01</span>
-              <h3>Explore</h3>
-            </div>
+            <h3 className="footer-heading">
+              Explore
+            </h3>
 
             <ul className="footer-link-list">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  <Link to={link.to} className="footer-link">
+                  <Link
+                    to={link.to}
+                    className="footer-link"
+                  >
                     <span>{link.label}</span>
                     <ArrowUpRight size={14} />
                   </Link>
@@ -154,48 +156,14 @@ function Footer() {
             </ul>
 
           </div>
-
-
-          {/* LEGAL */}
-
-          <div className="footer-column footer-legal-column">
-
-            <div className="footer-column-heading">
-              <span className="footer-column-index">02</span>
-              <h3>Information</h3>
-            </div>
-
-            <ul className="footer-link-list">
-              {legalLinks.map((link) => (
-                <li key={link.label}>
-                  <Link to={link.to} className="footer-link">
-                    <span>{link.label}</span>
-                    <ArrowUpRight size={14} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="footer-legal-note">
-              <span className="footer-note-line" />
-              <p>
-                Building with intention.
-                <br />
-                Investing in possibility.
-              </p>
-            </div>
-
-          </div>
-
 
           {/* CONTACT */}
 
           <div className="footer-column footer-contact-column">
 
-            <div className="footer-column-heading">
-              <span className="footer-column-index">03</span>
-              <h3>Get in touch</h3>
-            </div>
+            <h3 className="footer-heading">
+              Get in touch
+            </h3>
 
             <div className="footer-contact-list">
 
@@ -204,61 +172,33 @@ function Footer() {
                 className="footer-contact-item"
               >
                 <span className="footer-contact-icon">
-                  <Phone size={16} strokeWidth={1.7} />
+                  <Phone size={15} />
                 </span>
 
-                <span className="footer-contact-copy">
-                  <span className="footer-contact-label">Call us</span>
-                  <span className="footer-contact-value">
-                    +266 6783 3015
-                  </span>
-                </span>
-
-                <ArrowUpRight
-                  size={15}
-                  className="footer-contact-arrow"
-                />
+                <span>+266 6783 3015</span>
               </a>
-
 
               <a
                 href="mailto:info@mgpinvestments.co.ls"
                 className="footer-contact-item"
               >
                 <span className="footer-contact-icon">
-                  <Mail size={16} strokeWidth={1.7} />
+                  <Mail size={15} />
                 </span>
 
-                <span className="footer-contact-copy">
-                  <span className="footer-contact-label">Email us</span>
-                  <span className="footer-contact-value">
-                    info@mgpinvestments.co.ls
-                  </span>
-                </span>
-
-                <ArrowUpRight
-                  size={15}
-                  className="footer-contact-arrow"
-                />
+                <span>info@mgpinvestments.co.ls</span>
               </a>
-
 
               <div className="footer-contact-item footer-address">
 
                 <span className="footer-contact-icon">
-                  <MapPin size={16} strokeWidth={1.7} />
+                  <MapPin size={15} />
                 </span>
 
-                <span className="footer-contact-copy">
-                  <span className="footer-contact-label">Find us</span>
-
-                  <span className="footer-contact-value">
-                    Green City, Kofi Annan Road
-                    <br />
-                    Ha Pena-pena, Ha Abia
-                    <br />
-                    Maseru, Lesotho
-                  </span>
+                <span>
+                  Green City, Kofi Annan Road,
+                  Ha Pena-pena, Ha Abia,
+                  Maseru, Lesotho
                 </span>
 
               </div>
@@ -268,7 +208,6 @@ function Footer() {
           </div>
 
         </div>
-
 
         {/* FOOTER BOTTOM */}
 
@@ -280,10 +219,15 @@ function Footer() {
             <span>All rights reserved.</span>
           </div>
 
-          <div className="footer-credit">
-            <span>Designed and developed with</span>
-            <span className="footer-heart" aria-label="love">♥</span>
-            <span>for MGP Investments.</span>
+          <div className="footer-legal-links">
+            {legalLinks.map((link) => (
+              <Link
+                key={link.label}
+                to={link.to}
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
           <button

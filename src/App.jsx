@@ -18,6 +18,8 @@ import WhyChooseMGP from './components/home/WhyChooseMGP';
 
 import About from './components/home/About';
 import Projects from './components/home/Projects';
+import LegalPages from './pages/LegalPages';
+import Contact from './pages/Contact';
 
 
 /* =========================================
@@ -135,6 +137,11 @@ function AppLayout() {
             path="*"
             element={<HomePage />}
           />
+
+          <Route path="/privacy" element={<LegalPages />} />
+          <Route path="/terms" element={<LegalPages />} />
+
+          <Route path="/contact" element={<Contact />} />
         </Routes>
 
 
